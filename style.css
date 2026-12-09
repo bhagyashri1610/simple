@@ -1,0 +1,202 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050510;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+nav {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.links {
+    display: flex;
+    gap: 35px;
+}
+
+.links a {
+    color: #aaa;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.links a:hover {
+    color: #c084fc;
+}
+
+.nav-btn, .main-btn {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #a855f7;
+    padding: 13px 25px;
+    border-radius: 30px;
+    transition: .4s;
+}
+
+.nav-btn:hover, .main-btn:hover {
+    background: #9333ea;
+    box-shadow: 0 0 25px #9333ea;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 10%;
+    position: relative;
+    overflow: hidden;
+}
+
+.content {
+    z-index: 3;
+    max-width: 650px;
+    animation: appear 1.5s ease;
+}
+
+.tag {
+    color: #c084fc;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #c084fc, #60a5fa);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.description {
+    color: #aaa;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 25px 0 35px;
+}
+
+.planet {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 12%;
+    top: 30%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+        #e9d5ff, #9333ea 35%, #312e81 70%, #080820);
+    box-shadow: 0 0 80px #9333ea,
+                inset -35px -20px 70px #09091e;
+    animation: float 5s ease-in-out infinite;
+}
+
+.planet-ring {
+    position: absolute;
+    width: 480px;
+    height: 130px;
+    border: 8px solid #c084fc;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    top: 105px;
+    left: -65px;
+    box-shadow: 0 0 20px #a855f7;
+}
+
+.glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: 8%;
+    background: #7e22ce;
+    filter: blur(180px);
+    opacity: .25;
+}
+
+.bottom-text {
+    position: absolute;
+    bottom: 30px;
+    left: 10%;
+    color: #666;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+section {
+    min-height: 70vh;
+    padding: 130px 10%;
+    text-align: center;
+    background: #09091b;
+}
+
+section h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+section p {
+    color: #aaa;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-30px) rotate(8deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 750px) {
+    .links, .nav-btn {
+        display: none;
+    }
+
+    .planet {
+        width: 180px;
+        height: 180px;
+        right: 5%;
+        top: 60%;
+        opacity: .65;
+    }
+
+    .planet-ring {
+        width: 240px;
+        height: 75px;
+        top: 50px;
+        left: -30px;
+    }
+
+    h1 {
+        font-size: 55px;
+    }
+}
